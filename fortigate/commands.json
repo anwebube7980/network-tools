@@ -1,0 +1,449 @@
+{
+  "commands": [
+    {
+      "title": "Enable IKE Debug",
+      "description": "Enable detailed IKE debugging output for troubleshooting VPN phase 1 negotiations",
+      "category": "vpn",
+      "tags": ["vpn", "ike", "debug"],
+      "commands": [
+        "diagnose debug application ike -1",
+        "diagnose debug enable"
+      ],
+      "related": ["disable_ike_debug", "ike_log_filter_dst", "vpn_tunnel_list"]
+    },
+    {
+      "title": "Disable IKE Debug",
+      "description": "Disable IKE debugging to stop verbose output",
+      "category": "vpn",
+      "tags": ["vpn", "ike", "debug"],
+      "commands": [
+        "diagnose debug disable",
+        "diagnose debug reset"
+      ],
+      "related": ["enable_ike_debug", "ike_log_filter_dst"]
+    },
+    {
+      "title": "IKE Log Filter - Destination IP",
+      "description": "Filter IKE debug logs by destination IP address",
+      "category": "vpn",
+      "tags": ["vpn", "ike", "filter"],
+      "commands": [
+        "diagnose vpn ike log-filter dst-addr4 <IP>",
+        "# Example: diagnose vpn ike log-filter dst-addr4 1.1.1.1"
+      ],
+      "variables": {"IP": "1.1.1.1"},
+      "related": ["ike_log_filter_src", "ike_log_filter_clear", "enable_ike_debug"]
+    },
+    {
+      "title": "IKE Log Filter - Source IP",
+      "description": "Filter IKE debug logs by source IP address",
+      "category": "vpn",
+      "tags": ["vpn", "ike", "filter"],
+      "commands": [
+        "diagnose vpn ike log-filter src-addr4 <IP>",
+        "# Example: diagnose vpn ike log-filter src-addr4 192.168.1.1"
+      ],
+      "variables": {"IP": "192.168.1.1"},
+      "related": ["ike_log_filter_dst", "ike_log_filter_clear", "enable_ike_debug"]
+    },
+    {
+      "title": "Clear IKE Log Filters",
+      "description": "Remove all IKE log filters to see all debug output",
+      "category": "vpn",
+      "tags": ["vpn", "ike", "filter"],
+      "commands": [
+        "diagnose vpn ike log-filter clear"
+      ],
+      "related": ["ike_log_filter_dst", "ike_log_filter_src"]
+    },
+    {
+      "title": "List VPN Tunnels",
+      "description": "Display all configured IPsec VPN tunnels and their status",
+      "category": "vpn",
+      "tags": ["vpn", "tunnel", "status"],
+      "commands": [
+        "diagnose vpn tunnel list"
+      ],
+      "related": ["vpn_tunnel_up", "vpn_tunnel_down", "ipsec_sa"]
+    },
+    {
+      "title": "Bring VPN Tunnel Up",
+      "description": "Manually initiate a VPN tunnel connection",
+      "category": "vpn",
+      "tags": ["vpn", "tunnel"],
+      "commands": [
+        "diagnose vpn tunnel up <TUNNEL_NAME>",
+        "# Example: diagnose vpn tunnel up BRANCH_OFFICE_VPN"
+      ],
+      "variables": {"TUNNEL_NAME": "BRANCH_OFFICE_VPN"},
+      "related": ["vpn_tunnel_down", "vpn_tunnel_list"]
+    },
+    {
+      "title": "Bring VPN Tunnel Down",
+      "description": "Manually tear down a VPN tunnel connection",
+      "category": "vpn",
+      "tags": ["vpn", "tunnel"],
+      "commands": [
+        "diagnose vpn tunnel down <TUNNEL_NAME>",
+        "# Example: diagnose vpn tunnel down BRANCH_OFFICE_VPN"
+      ],
+      "variables": {"TUNNEL_NAME": "BRANCH_OFFICE_VPN"},
+      "related": ["vpn_tunnel_up", "vpn_tunnel_list", "clear_ipsec_sa"]
+    },
+    {
+      "title": "IPsec SA (Security Associations)",
+      "description": "Display active IPsec Security Associations (Phase 2)",
+      "category": "vpn",
+      "tags": ["vpn", "ipsec", "sa"],
+      "commands": [
+        "get vpn ipsec tunnel details"
+      ],
+      "related": ["vpn_tunnel_list", "clear_ipsec_sa"]
+    },
+    {
+      "title": "Clear IPsec SA",
+      "description": "Clear IPsec Security Associations to force renegotiation",
+      "category": "vpn",
+      "tags": ["vpn", "ipsec", "sa"],
+      "commands": [
+        "diagnose vpn ike gateway clear"
+      ],
+      "related": ["ipsec_sa", "vpn_tunnel_down"]
+    },
+    {
+      "title": "BGP Neighbor Status",
+      "description": "Display BGP neighbor relationships and their status",
+      "category": "bgp",
+      "tags": ["bgp", "neighbor", "status"],
+      "commands": [
+        "get router info bgp summary"
+      ],
+      "related": ["bgp_neighbor_detail", "bgp_routes_received"]
+    },
+    {
+      "title": "BGP Neighbor Details",
+      "description": "Show detailed information about a specific BGP neighbor",
+      "category": "bgp",
+      "tags": ["bgp", "neighbor"],
+      "commands": [
+        "get router info bgp neighbors <IP>",
+        "# Example: get router info bgp neighbors 10.0.0.1"
+      ],
+      "variables": {"IP": "10.0.0.1"},
+      "related": ["bgp_neighbor_status", "bgp_routes_received"]
+    },
+    {
+      "title": "BGP Routes Received",
+      "description": "Display routes received from a specific BGP neighbor",
+      "category": "bgp",
+      "tags": ["bgp", "routes"],
+      "commands": [
+        "get router info bgp neighbors <IP> routes",
+        "# Example: get router info bgp neighbors 10.0.0.1 routes"
+      ],
+      "variables": {"IP": "10.0.0.1"},
+      "related": ["bgp_routes_advertised", "bgp_neighbor_detail"]
+    },
+    {
+      "title": "BGP Routes Advertised",
+      "description": "Display routes advertised to a specific BGP neighbor",
+      "category": "bgp",
+      "tags": ["bgp", "routes"],
+      "commands": [
+        "get router info bgp neighbors <IP> advertised-routes",
+        "# Example: get router info bgp neighbors 10.0.0.1 advertised-routes"
+      ],
+      "variables": {"IP": "10.0.0.1"},
+      "related": ["bgp_routes_received", "bgp_neighbor_detail"]
+    },
+    {
+      "title": "BGP Routing Table",
+      "description": "Display the complete BGP routing table",
+      "category": "bgp",
+      "tags": ["bgp", "routes", "table"],
+      "commands": [
+        "get router info bgp network"
+      ],
+      "related": ["routing_table", "bgp_neighbor_status"]
+    },
+    {
+      "title": "Clear BGP Session",
+      "description": "Reset BGP session with a specific neighbor",
+      "category": "bgp",
+      "tags": ["bgp", "clear"],
+      "commands": [
+        "execute router clear bgp ip <IP>",
+        "# Example: execute router clear bgp ip 10.0.0.1"
+      ],
+      "variables": {"IP": "10.0.0.1"},
+      "related": ["bgp_neighbor_status", "bgp_neighbor_detail"]
+    },
+    {
+      "title": "Routing Table",
+      "description": "Display the complete routing table",
+      "category": "routing",
+      "tags": ["routing", "table"],
+      "commands": [
+        "get router info routing-table all"
+      ],
+      "related": ["routing_table_details", "static_routes"]
+    },
+    {
+      "title": "Routing Table for Specific Network",
+      "description": "Display routing information for a specific network/IP",
+      "category": "routing",
+      "tags": ["routing", "lookup"],
+      "commands": [
+        "get router info routing-table details <IP>",
+        "# Example: get router info routing-table details 8.8.8.8"
+      ],
+      "variables": {"IP": "8.8.8.8"},
+      "related": ["routing_table", "policy_route"]
+    },
+    {
+      "title": "Static Routes",
+      "description": "Display all configured static routes",
+      "category": "routing",
+      "tags": ["routing", "static"],
+      "commands": [
+        "get router info routing-table static"
+      ],
+      "related": ["routing_table", "connected_routes"]
+    },
+    {
+      "title": "Connected Routes",
+      "description": "Display directly connected routes",
+      "category": "routing",
+      "tags": ["routing", "connected"],
+      "commands": [
+        "get router info routing-table connected"
+      ],
+      "related": ["routing_table", "interface_list"]
+    },
+    {
+      "title": "Policy Routes",
+      "description": "Display policy-based routing table",
+      "category": "routing",
+      "tags": ["routing", "policy"],
+      "commands": [
+        "diagnose firewall proute list"
+      ],
+      "related": ["routing_table_details"]
+    },
+    {
+      "title": "Packet Sniffer - Interface",
+      "description": "Capture packets on a specific interface",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "sniffer", "packet"],
+      "commands": [
+        "diagnose sniffer packet <INTERFACE> '<FILTER>' 4 0 l",
+        "# Example: diagnose sniffer packet wan1 'host 8.8.8.8' 4 0 l",
+        "# 4 = verbosity level, 0 = unlimited packets, l = include data link layer"
+      ],
+      "variables": {"INTERFACE": "wan1", "FILTER": "host 8.8.8.8"},
+      "related": ["sniffer_port", "sniffer_host"]
+    },
+    {
+      "title": "Packet Sniffer - Port Filter",
+      "description": "Capture packets on a specific port",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "sniffer", "port"],
+      "commands": [
+        "diagnose sniffer packet any 'port <PORT>' 4 0 l",
+        "# Example: diagnose sniffer packet any 'port 443' 4 0 l"
+      ],
+      "variables": {"PORT": "443"},
+      "related": ["sniffer_interface", "sniffer_host"]
+    },
+    {
+      "title": "Packet Sniffer - Host Filter",
+      "description": "Capture packets to/from a specific host",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "sniffer", "host"],
+      "commands": [
+        "diagnose sniffer packet any 'host <IP>' 4 0 l",
+        "# Example: diagnose sniffer packet any 'host 1.1.1.1' 4 0 l"
+      ],
+      "variables": {"IP": "1.1.1.1"},
+      "related": ["sniffer_interface", "sniffer_port"]
+    },
+    {
+      "title": "Flow Debug - Session Trace",
+      "description": "Trace firewall sessions for troubleshooting traffic flow",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "flow", "session"],
+      "commands": [
+        "diagnose debug flow filter addr <IP>",
+        "diagnose debug flow show function-name enable",
+        "diagnose debug flow trace start 100",
+        "diagnose debug enable",
+        "# Stop with: diagnose debug disable"
+      ],
+      "variables": {"IP": "1.1.1.1"},
+      "related": ["flow_filter_port", "flow_filter_clear"]
+    },
+    {
+      "title": "Flow Debug - Port Filter",
+      "description": "Filter flow debug by destination port",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "flow", "port"],
+      "commands": [
+        "diagnose debug flow filter port <PORT>",
+        "diagnose debug flow trace start 100",
+        "diagnose debug enable"
+      ],
+      "variables": {"PORT": "443"},
+      "related": ["flow_debug_session", "flow_filter_clear"]
+    },
+    {
+      "title": "Clear Flow Debug Filters",
+      "description": "Remove all flow debug filters",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "flow"],
+      "commands": [
+        "diagnose debug flow filter clear"
+      ],
+      "related": ["flow_debug_session"]
+    },
+    {
+      "title": "Active Sessions",
+      "description": "Display active firewall sessions",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "session"],
+      "commands": [
+        "diagnose sys session list"
+      ],
+      "related": ["session_filter", "clear_session"]
+    },
+    {
+      "title": "Session Filter",
+      "description": "Filter active sessions by IP address",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "session", "filter"],
+      "commands": [
+        "diagnose sys session filter src <IP>",
+        "diagnose sys session list",
+        "# Or filter by destination: diagnose sys session filter dst <IP>"
+      ],
+      "variables": {"IP": "192.168.1.100"},
+      "related": ["active_sessions", "clear_session"]
+    },
+    {
+      "title": "Clear Session",
+      "description": "Clear all sessions or filtered sessions",
+      "category": "diagnostic",
+      "tags": ["diagnostic", "session"],
+      "commands": [
+        "diagnose sys session clear"
+      ],
+      "related": ["session_filter", "active_sessions"]
+    },
+    {
+      "title": "Firewall Policy List",
+      "description": "Display all firewall policies with hit counts",
+      "category": "firewall",
+      "tags": ["firewall", "policy"],
+      "commands": [
+        "diagnose firewall policy list"
+      ],
+      "related": ["policy_match", "reset_policy_counters"]
+    },
+    {
+      "title": "Policy Match Test",
+      "description": "Test which policy would match specific traffic",
+      "category": "firewall",
+      "tags": ["firewall", "policy", "test"],
+      "commands": [
+        "diagnose firewall policy match src <SRC_IP> dst <DST_IP> proto <PROTO> sport <SPORT> dport <DPORT>",
+        "# Example: diagnose firewall policy match src 192.168.1.100 dst 8.8.8.8 proto 6 sport 12345 dport 443"
+      ],
+      "variables": {"SRC_IP": "192.168.1.100", "DST_IP": "8.8.8.8", "PROTO": "6", "SPORT": "12345", "DPORT": "443"},
+      "related": ["policy_list", "flow_debug_session"]
+    },
+    {
+      "title": "Reset Policy Hit Counters",
+      "description": "Reset hit counters for all firewall policies",
+      "category": "firewall",
+      "tags": ["firewall", "policy"],
+      "commands": [
+        "diagnose firewall policy reset"
+      ],
+      "related": ["policy_list"]
+    },
+    {
+      "title": "Interface List",
+      "description": "Display all interfaces with status and configuration",
+      "category": "system",
+      "tags": ["interface", "status"],
+      "commands": [
+        "get system interface physical"
+      ],
+      "related": ["interface_details", "interface_stats"]
+    },
+    {
+      "title": "Interface Details",
+      "description": "Show detailed information for a specific interface",
+      "category": "system",
+      "tags": ["interface"],
+      "commands": [
+        "diagnose hardware deviceinfo nic <INTERFACE>",
+        "# Example: diagnose hardware deviceinfo nic wan1"
+      ],
+      "variables": {"INTERFACE": "wan1"},
+      "related": ["interface_list", "interface_stats"]
+    },
+    {
+      "title": "System Status",
+      "description": "Display system information, version, and uptime",
+      "category": "system",
+      "tags": ["system", "status"],
+      "commands": [
+        "get system status"
+      ],
+      "related": ["system_performance", "hardware_status"]
+    },
+    {
+      "title": "System Performance",
+      "description": "Display CPU, memory, and disk usage",
+      "category": "system",
+      "tags": ["system", "performance"],
+      "commands": [
+        "get system performance status"
+      ],
+      "related": ["system_status", "top_processes"]
+    },
+    {
+      "title": "Top Processes",
+      "description": "Display top CPU-consuming processes",
+      "category": "system",
+      "tags": ["system", "processes"],
+      "commands": [
+        "diagnose sys top"
+      ],
+      "related": ["system_performance"]
+    },
+    {
+      "title": "Hardware Status",
+      "description": "Display hardware information and sensor readings",
+      "category": "system",
+      "tags": ["system", "hardware"],
+      "commands": [
+        "execute sensor list",
+        "get hardware status"
+      ],
+      "related": ["system_status"]
+    },
+    {
+      "title": "View Logs",
+      "description": "Display system logs filtered by various criteria",
+      "category": "system",
+      "tags": ["system", "logs"],
+      "commands": [
+        "execute log filter category 0",
+        "execute log display",
+        "# Category 0=traffic, 1=event, 2=virus, 3=webfilter"
+      ],
+      "related": []
+    }
+  ]
+}
